@@ -1,0 +1,6 @@
+# Odoo.sh provides Odoo automatically, but if you need additional packages:
+# Add them here
+
+# Example:
+# pillow>=10.0.0
+# requests>=2.31.0

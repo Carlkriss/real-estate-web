@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Dashboard Action -->
+        <record id="estate_dashboard_action" model="ir.actions.act_window">
+            <field name="name">Dashboard</field>
+            <field name="res_model">estate.property</field>
+            <field name="view_mode">graph,pivot,tree</field>
+            <field name="context">{}</field>
+        </record>
+
+        <!-- Graph View: Properties by State -->
+        <record id="estate_property_view_graph" model="ir.ui.view">
+            <field name="name">estate.property.graph</field>
+            <field name="model">estate.property</field>
+            <field name="arch" type="xml">
+                <graph string="Properties by State" type="pie">
+                    <field name="state"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Graph View: Properties by Type -->
+        <record id="estate_property_view_graph_type" model="ir.ui.view">
+            <field name="name">estate.property.graph.type</field>
+            <field name="model">estate.property</field>
+            <field name="arch" type="xml">
+                <graph string="Properties by Type" type="bar">
+                    <field name="property_type_id"/>
+                    <field name="expected_price" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Graph View: Sales Trend -->
+        <record id="estate_property_view_graph_sales" model="ir.ui.view">
+            <field name="name">estate.property.graph.sales</field>
+            <field name="model">estate.property</field>
+            <field name="arch" type="xml">
+                <graph string="Monthly Sales Trend" type="line">
+                    <field name="create_date" interval="month"/>
+                    <field name="selling_price" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Pivot View: Properties Analysis -->
+        <record id="estate_property_view_pivot" model="ir.ui.view">
+            <field name="name">estate.property.pivot</field>
+            <field name="model">estate.property</field>
+            <field name="arch" type="xml">
+                <pivot string="Properties Analysis">
+                    <field name="property_type_id" type="row"/>
+                    <field name="state" type="col"/>
+                    <field name="expected_price" type="measure"/>
+                    <field name="selling_price" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- Graph View: Top Performing Agents -->
+        <record id="estate_property_view_graph_agents" model="ir.ui.view">
+            <field name="name">estate.property.graph.agents</field>
+            <field name="model">estate.property</field>
+            <field name="arch" type="xml">
+                <graph string="Top Performing Agents" type="bar">
+                    <field name="salesperson_id"/>
+                    <field name="selling_price" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Add Dashboard to Menu -->
+        <menuitem id="estate_menu_dashboard"
+                  name="Dashboard"
+                  parent="estate_menu_root"
+                  action="estate_dashboard_action"
+                  sequence="5"/>
+    </data>
+</odoo>

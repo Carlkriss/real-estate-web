@@ -1,0 +1,541 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Website Menu Items -->
+        <record id="estate_menu_home_website" model="website.menu">
+            <field name="name">Home</field>
+            <field name="url">/real-estate</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence">10</field>
+        </record>
+        <record id="estate_menu_properties_website" model="website.menu">
+            <field name="name">Buy</field>
+            <field name="url">/properties</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence">20</field>
+        </record>
+        <record id="estate_menu_rent_website" model="website.menu">
+            <field name="name">Rent</field>
+            <field name="url">/properties?type=rent</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence">25</field>
+        </record>
+        <record id="estate_menu_sell_website" model="website.menu">
+            <field name="name">Sell</field>
+            <field name="url">/real-estate/sell</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence">30</field>
+        </record>
+        <record id="estate_menu_agents_website" model="website.menu">
+            <field name="name">Find an Agent</field>
+            <field name="url">/real-estate/agents</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence">35</field>
+        </record>
+
+        <!-- Custom Footer Template -->
+        <template id="estate_footer" name="Estate Footer" inherit_id="website.layout" priority="99">
+            <xpath expr="//div[@id='footer']" position="replace">
+                <div id="footer" class="oe_structure oe_structure_solo">
+                    <footer class="estate-footer">
+                        <div class="container py-5">
+                            <div class="row g-4 pb-4">
+                                <!-- Brand Column -->
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="estate-footer-brand mb-3">
+                                        <i class="fa fa-home"></i>
+                                        <span>EstateHub</span>
+                                    </div>
+                                    <p class="mb-3 small">Your trusted partner in finding and selling properties. Expert guidance, curated listings, and seamless transactions.</p>
+                                    <div class="estate-footer-social">
+                                        <a href="#" title="Facebook"><i class="fa fa-facebook"></i></a>
+                                        <a href="#" title="Twitter"><i class="fa fa-twitter"></i></a>
+                                        <a href="#" title="Instagram"><i class="fa fa-instagram"></i></a>
+                                        <a href="#" title="LinkedIn"><i class="fa fa-linkedin"></i></a>
+                                    </div>
+                                </div>
+                                
+                                <!-- Quick Links -->
+                                <div class="col-lg-2 col-md-6">
+                                    <h6>Quick Links</h6>
+                                    <ul class="estate-footer-links">
+                                        <li><a href="/real-estate">Home</a></li>
+                                        <li><a href="/properties">Browse Listings</a></li>
+                                        <li><a href="/real-estate/sell">Sell Property</a></li>
+                                        <li><a href="/real-estate/contact">Contact</a></li>
+                                    </ul>
+                                </div>
+                                
+                                <!-- Resources -->
+                                <div class="col-lg-2 col-md-6">
+                                    <h6>Resources</h6>
+                                    <ul class="estate-footer-links">
+                                        <li><a href="/properties">Featured</a></li>
+                                        <li><a href="/properties">New Listings</a></li>
+                                        <li><a href="#">Market Trends</a></li>
+                                        <li><a href="#">Buying Guide</a></li>
+                                    </ul>
+                                </div>
+                                
+                                <!-- Property Types -->
+                                <div class="col-lg-2 col-md-6">
+                                    <h6>Property Types</h6>
+                                    <ul class="estate-footer-links">
+                                        <li><a href="/properties">All Properties</a></li>
+                                        <li><a href="/properties">Houses</a></li>
+                                        <li><a href="/properties">Apartments</a></li>
+                                        <li><a href="/properties">Land</a></li>
+                                    </ul>
+                                </div>
+                                
+                                <!-- Contact Info -->
+                                <div class="col-lg-3 col-md-6">
+                                    <h6>Contact Info</h6>
+                                    <ul class="estate-footer-links small">
+                                        <li>
+                                            <i class="fa fa-map-marker me-2 text-primary"></i>
+                                            <span>123 Property Lane<br/>Real Estate City, RC 12345</span>
+                                        </li>
+                                        <li>
+                                            <i class="fa fa-phone me-2 text-primary"></i>
+                                            <a href="tel:+15551234567">+1 (555) 123-4567</a>
+                                        </li>
+                                        <li>
+                                            <i class="fa fa-envelope me-2 text-primary"></i>
+                                            <a href="mailto:hello@estatehub.com">hello@estatehub.com</a>
+                                        </li>
+                                        <li>
+                                            <i class="fa fa-clock-o me-2 text-primary"></i>
+                                            <span>Mon-Fri: 9AM - 6PM</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <!-- Bottom Bar -->
+                            <div class="estate-footer-bottom pt-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                                <p class="mb-0 small">© 2026 EstateHub. All rights reserved.</p>
+                                <div class="d-flex gap-3 small">
+                                    <a href="#">Privacy Policy</a>
+                                    <span class="text-muted">|</span>
+                                    <a href="#">Terms of Service</a>
+                                    <span class="text-muted">|</span>
+                                    <a href="#">Cookie Policy</a>
+                                </div>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            </xpath>
+        </template>
+
+        <!-- Homepage Template -->
+        <template id="homepage" name="Estate Homepage">
+            <t t-call="website.layout">
+                <div id="wrap" class="oe_structure">
+                    <section class="estate-hero py-5">
+                        <div class="container py-4">
+                            <div class="row align-items-center g-5">
+                                <div class="col-lg-6 estate-animate">
+                                    <span class="estate-badge estate-badge-featured mb-3">Premium Listings</span>
+                                    <h1 class="display-4 fw-bold text-white mb-3">Find Your Perfect Home</h1>
+                                    <p class="lead text-white opacity-75 mb-4">Discover curated properties with transparent pricing and expert guidance every step of the way.</p>
+                                    <div class="d-flex gap-3 flex-wrap mb-4">
+                                        <a href="/properties" class="btn-estate-primary"><i class="fa fa-search me-2"></i>Browse Listings</a>
+                                        <a href="/real-estate/sell" class="btn-estate-outline"><i class="fa fa-tag me-2"></i>Sell Your Property</a>
+                                    </div>
+                                    <div class="estate-stats">
+                                        <div class="estate-stat">
+                                            <div class="estate-stat-number"><t t-esc="len(featured_properties)"/>+</div>
+                                            <div class="estate-stat-label">Properties</div>
+                                        </div>
+                                        <div class="estate-stat">
+                                            <div class="estate-stat-number"><t t-esc="len(property_types)"/></div>
+                                            <div class="estate-stat-label">Categories</div>
+                                        </div>
+                                        <div class="estate-stat">
+                                            <div class="estate-stat-number">24/7</div>
+                                            <div class="estate-stat-label">Support</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="estate-search-form">
+                                        <h4 class="fw-bold text-dark mb-4">Find Your Dream Home</h4>
+                                        <form method="get" action="/properties">
+                                            <div class="row g-3">
+                                                <div class="col-12">
+                                                    <label class="form-label small fw-semibold text-muted">Location or Keyword</label>
+                                                    <input type="text" name="q" class="form-control" placeholder="City, neighborhood, or ZIP code"/>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label small fw-semibold text-muted">Property Type</label>
+                                                    <select name="type" class="form-select">
+                                                        <option value="">All Types</option>
+                                                        <t t-foreach="property_types" t-as="ptype">
+                                                            <option t-att-value="ptype.id"><t t-esc="ptype.name"/></option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label small fw-semibold text-muted">Bedrooms</label>
+                                                    <select name="beds" class="form-select">
+                                                        <option value="">Any</option>
+                                                        <option value="1">1+</option>
+                                                        <option value="2">2+</option>
+                                                        <option value="3">3+</option>
+                                                        <option value="4">4+</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-12">
+                                                    <button type="submit" class="btn btn-estate-primary w-100"><i class="fa fa-search me-2"></i>Search Properties</button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="estate-section estate-section-light">
+                        <div class="container">
+                            <div class="row mb-5">
+                                <div class="col-lg-8">
+                                    <span class="estate-badge estate-badge-type mb-2">Discover</span>
+                                    <h2 class="estate-section-title">Featured Properties</h2>
+                                    <p class="estate-section-subtitle">Hand-picked homes that offer exceptional value and prime locations.</p>
+                                </div>
+                                <div class="col-lg-4 text-lg-end align-self-end">
+                                    <a href="/properties" class="btn btn-outline-primary">View All <i class="fa fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </div>
+                            <div class="row g-4">
+                                <t t-foreach="featured_properties" t-as="property">
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="estate-card card h-100">
+                                            <div class="estate-card-placeholder"><i class="fa fa-home"></i></div>
+                                            <div class="card-body d-flex flex-column">
+                                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                                    <span class="estate-badge estate-badge-new">New</span>
+                                                    <span class="estate-badge estate-badge-type"><t t-esc="property.property_type_id.name or 'Property'"/></span>
+                                                </div>
+                                                <h5 class="card-title mb-1"><a t-attf-href="/property/#{property.id}" class="text-decoration-none text-dark"><t t-esc="property.name"/></a></h5>
+                                                <p class="text-muted small mb-3"><i class="fa fa-map-marker me-1"></i><t t-esc="property.postcode or 'Location Available'"/></p>
+                                                <div class="estate-price mb-3">$<t t-esc="'{:,.0f}'.format(property.expected_price)"/></div>
+                                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                                    <span class="estate-feature"><i class="fa fa-bed"></i> <t t-esc="property.bedrooms"/> Beds</span>
+                                                    <span class="estate-feature"><i class="fa fa-expand"></i> <t t-esc="property.living_area"/> sqm</span>
+                                                </div>
+                                                <a t-attf-href="/property/#{property.id}" class="btn btn-estate-primary mt-auto">View Details</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                                <t t-if="not featured_properties">
+                                    <div class="col-12 text-center py-5">
+                                        <i class="fa fa-home fa-3x text-muted mb-3"></i>
+                                        <h4 class="text-muted">No properties listed yet</h4>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="estate-section">
+                        <div class="container">
+                            <div class="text-center mb-5">
+                                <h2 class="estate-section-title">Why Choose EstateHub</h2>
+                            </div>
+                            <div class="row g-4">
+                                <div class="col-md-4">
+                                    <div class="estate-contact-card h-100">
+                                        <i class="fa fa-search"></i>
+                                        <h5 class="fw-bold">Curated Listings</h5>
+                                        <p class="text-muted mb-0">Every property vetted for quality.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="estate-contact-card h-100">
+                                        <i class="fa fa-shield"></i>
+                                        <h5 class="fw-bold">Transparent Pricing</h5>
+                                        <p class="text-muted mb-0">No hidden fees or surprises.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="estate-contact-card h-100">
+                                        <i class="fa fa-users"></i>
+                                        <h5 class="fw-bold">Expert Guidance</h5>
+                                        <p class="text-muted mb-0">Agents guide you every step.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+        <!-- Properties List Template -->
+        <template id="properties_list" name="Properties List">
+            <t t-call="website.layout">
+                <div id="wrap" class="oe_structure">
+                    <section class="estate-hero py-5">
+                        <div class="container">
+                            <div class="row align-items-center g-4">
+                                <div class="col-lg-5">
+                                    <h1 class="display-5 fw-bold text-white mb-3">Find Your Property</h1>
+                                    <p class="lead text-white opacity-75">Filter by price, size, and style.</p>
+                                </div>
+                                <div class="col-lg-7">
+                                    <div class="estate-search-form">
+                                        <form method="get" action="/properties">
+                                            <div class="row g-3">
+                                                <div class="col-md-6">
+                                                    <input type="text" name="q" class="form-control" t-att-value="filters.get('q')" placeholder="Keyword"/>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <select name="type" class="form-select">
+                                                        <option value="">All Types</option>
+                                                        <t t-foreach="property_types" t-as="ptype">
+                                                            <option t-att-value="ptype.id" t-att-selected="str(ptype.id)==filters.get('type')"><t t-esc="ptype.name"/></option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <input type="number" name="beds" class="form-control" t-att-value="filters.get('beds')" placeholder="Beds"/>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <input type="number" name="price_min" class="form-control" t-att-value="filters.get('price_min')" placeholder="Min $"/>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <input type="number" name="price_max" class="form-control" t-att-value="filters.get('price_max')" placeholder="Max $"/>
+                                                </div>
+                                                <div class="col-12 d-flex gap-2">
+                                                    <button type="submit" class="btn btn-estate-primary flex-grow-1">Search</button>
+                                                    <a href="/properties" class="btn btn-outline-secondary">Reset</a>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="estate-section estate-section-light">
+                        <div class="container">
+                            <h4 class="fw-bold mb-4"><t t-esc="len(properties)"/> Properties Found</h4>
+                            <div class="row g-4">
+                                <t t-foreach="properties" t-as="property">
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="estate-card card h-100">
+                                            <div class="estate-card-placeholder"><i class="fa fa-home"></i></div>
+                                            <div class="card-body d-flex flex-column">
+                                                <div class="d-flex justify-content-between mb-2">
+                                                    <span class="estate-badge estate-badge-type"><t t-esc="property.property_type_id.name or 'Property'"/></span>
+                                                    <span class="badge bg-light text-dark"><t t-esc="dict(property._fields['state'].selection).get(property.state)"/></span>
+                                                </div>
+                                                <h5 class="card-title mb-1"><a t-attf-href="/property/#{property.id}" class="text-decoration-none text-dark"><t t-esc="property.name"/></a></h5>
+                                                <p class="text-muted small mb-2"><i class="fa fa-map-marker me-1"></i><t t-esc="property.postcode or 'Location'"/></p>
+                                                <div class="estate-price mb-3">$<t t-esc="'{:,.0f}'.format(property.expected_price)"/></div>
+                                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                                    <span class="estate-feature"><i class="fa fa-bed"></i> <t t-esc="property.bedrooms"/></span>
+                                                    <span class="estate-feature"><i class="fa fa-expand"></i> <t t-esc="property.living_area"/> sqm</span>
+                                                </div>
+                                                <a t-attf-href="/property/#{property.id}" class="btn btn-estate-primary mt-auto">View Details</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                                <t t-if="not properties">
+                                    <div class="col-12 text-center py-5">
+                                        <h4 class="text-muted">No properties found</h4>
+                                        <a href="/properties">View all properties</a>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+        <!-- Property Detail Template -->
+        <template id="property_detail" name="Property Detail">
+            <t t-call="website.layout">
+                <div id="wrap" class="oe_structure">
+                    <section class="estate-detail-hero">
+                        <div class="container">
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                                <div>
+                                    <div class="d-flex flex-wrap gap-2 mb-2">
+                                        <span class="estate-badge estate-badge-type"><t t-esc="property.property_type_id.name or 'Property'"/></span>
+                                    </div>
+                                    <h1 class="display-6 fw-bold text-white mb-2"><t t-esc="property.name"/></h1>
+                                    <p class="text-white opacity-75"><i class="fa fa-map-marker me-2"></i><t t-esc="property.postcode or 'Location Available'"/></p>
+                                </div>
+                                <div class="text-end">
+                                    <div class="display-6 fw-bold text-white">$<t t-esc="'{:,.0f}'.format(property.expected_price)"/></div>
+                                    <span class="badge bg-warning text-dark"><t t-esc="dict(property._fields['state'].selection).get(property.state)"/></span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="estate-section estate-section-light">
+                        <div class="container">
+                            <div class="row g-4">
+                                <div class="col-lg-8">
+                                    <div class="estate-detail-card">
+                                        <h4><i class="fa fa-star text-warning me-2"></i>Highlights</h4>
+                                        <div class="row g-3">
+                                            <div class="col-6 col-md-3">
+                                                <div class="estate-highlight">
+                                                    <div class="estate-highlight-value"><t t-esc="property.bedrooms"/></div>
+                                                    <div class="estate-highlight-label">Bedrooms</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6 col-md-3">
+                                                <div class="estate-highlight">
+                                                    <div class="estate-highlight-value"><t t-esc="property.living_area"/></div>
+                                                    <div class="estate-highlight-label">Living sqm</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6 col-md-3">
+                                                <div class="estate-highlight">
+                                                    <div class="estate-highlight-value"><t t-esc="property.total_area"/></div>
+                                                    <div class="estate-highlight-label">Total sqm</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6 col-md-3">
+                                                <div class="estate-highlight">
+                                                    <div class="estate-highlight-value"><t t-esc="property.facades"/></div>
+                                                    <div class="estate-highlight-label">Facades</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="estate-detail-card">
+                                        <h4><i class="fa fa-file-text-o me-2"></i>Description</h4>
+                                        <p class="text-muted mb-0"><t t-esc="property.description or 'Contact us for more information.'"/></p>
+                                    </div>
+                                    <div class="estate-detail-card">
+                                        <h4><i class="fa fa-tags me-2"></i>Features</h4>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <t t-if="property.garage"><span class="estate-feature">Garage</span></t>
+                                            <t t-if="property.garden"><span class="estate-feature">Garden (<t t-esc="property.garden_area"/> sqm)</span></t>
+                                            <t t-foreach="property.tag_ids" t-as="tag"><span class="estate-feature"><t t-esc="tag.name"/></span></t>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="estate-detail-card">
+                                        <h5 class="fw-bold"><i class="fa fa-user me-2"></i>Contact Agent</h5>
+                                        <p class="fw-semibold mb-1"><t t-esc="property.salesperson_id.name or 'Our Sales Team'"/></p>
+                                        <a href="/real-estate/contact" class="btn btn-estate-primary w-100 mb-2">Schedule a Tour</a>
+                                        <a href="/properties" class="btn btn-outline-secondary w-100">Back to Listings</a>
+                                    </div>
+                                    <div class="estate-detail-card">
+                                        <h6 class="fw-bold"><i class="fa fa-th-large me-2"></i>Similar Properties</h6>
+                                        <t t-foreach="similar_properties" t-as="similar">
+                                            <div class="py-2 border-bottom">
+                                                <a t-attf-href="/property/#{similar.id}" class="fw-semibold text-decoration-none"><t t-esc="similar.name"/></a>
+                                                <div class="small text-muted">$<t t-esc="'{:,.0f}'.format(similar.expected_price)"/></div>
+                                            </div>
+                                        </t>
+                                        <t t-if="not similar_properties"><p class="text-muted mb-0">More properties coming soon.</p></t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+        <!-- Contact Page Template -->
+        <template id="contact" name="Estate Contact">
+            <t t-call="website.layout">
+                <div id="wrap" class="oe_structure">
+                    <section class="estate-hero py-5">
+                        <div class="container py-4">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6 mb-4 mb-lg-0">
+                                    <h1 class="display-5 fw-bold text-white mb-3">Get in Touch</h1>
+                                    <p class="lead text-white opacity-75">We're here to help you find your perfect home.</p>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="estate-contact-card">
+                                                <i class="fa fa-phone"></i>
+                                                <h6 class="fw-bold">Call Us</h6>
+                                                <p class="mb-0"><t t-esc="contact_phone"/></p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="estate-contact-card">
+                                                <i class="fa fa-envelope"></i>
+                                                <h6 class="fw-bold">Email</h6>
+                                                <p class="mb-0"><a t-attf-href="mailto:#{contact_email}"><t t-esc="contact_email"/></a></p>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="estate-contact-card">
+                                                <i class="fa fa-map-marker"></i>
+                                                <h6 class="fw-bold">Visit Us</h6>
+                                                <p class="mb-0"><t t-esc="office_address"/></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+        <!-- Sell With Us Template -->
+        <template id="sell_with_us" name="Sell With Us">
+            <t t-call="website.layout">
+                <div id="wrap" class="oe_structure">
+                    <section class="estate-hero py-5">
+                        <div class="container py-4 text-center">
+                            <h1 class="display-5 fw-bold text-white mb-3">Sell With Confidence</h1>
+                            <p class="lead text-white opacity-75 mx-auto" style="max-width: 600px;">Expert pricing, marketing, and negotiation.</p>
+                            <div class="row g-4 mt-4">
+                                <div class="col-md-4">
+                                    <div class="estate-contact-card h-100">
+                                        <i class="fa fa-camera"></i>
+                                        <h5 class="fw-bold">Market-Ready Fast</h5>
+                                        <p class="text-muted mb-0">Professional photography and staging.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="estate-contact-card h-100">
+                                        <i class="fa fa-line-chart"></i>
+                                        <h5 class="fw-bold">Data-Driven Pricing</h5>
+                                        <p class="text-muted mb-0">Market analysis for optimal pricing.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="estate-contact-card h-100">
+                                        <i class="fa fa-handshake-o"></i>
+                                        <h5 class="fw-bold">Expert Negotiation</h5>
+                                        <p class="text-muted mb-0">Get the best deal possible.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-5">
+                                <a href="/real-estate/contact" class="btn-estate-primary btn-lg">Schedule Consultation</a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>
+

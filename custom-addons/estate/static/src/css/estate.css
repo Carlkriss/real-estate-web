@@ -1,0 +1,479 @@
+/* ==========================================================================
+   Real Estate Website - Custom Styles
+   ========================================================================== */
+
+:root {
+    --estate-primary: #1e3a5f;
+    --estate-secondary: #2563eb;
+    --estate-accent: #0ea5e9;
+    --estate-dark: #0f172a;
+    --estate-light: #f8fafc;
+    --estate-gold: #d4a574;
+    --estate-success: #10b981;
+    --estate-gradient: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #2563eb 100%);
+}
+
+/* Typography Enhancements */
+.estate-heading {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.estate-subheading {
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    opacity: 0.9;
+}
+
+/* Hero Sections */
+.estate-hero {
+    background: var(--estate-gradient);
+    position: relative;
+    overflow: hidden;
+}
+
+.estate-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+}
+
+.estate-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Property Cards */
+.estate-card {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #fff;
+}
+
+.estate-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+.estate-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+}
+
+.estate-card-placeholder {
+    height: 180px;
+    background: linear-gradient(135deg, var(--estate-primary) 0%, var(--estate-secondary) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 3rem;
+    opacity: 0.8;
+}
+
+.estate-card .card-body {
+    padding: 1.5rem;
+}
+
+.estate-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--estate-primary);
+}
+
+.estate-price-small {
+    font-size: 0.875rem;
+    color: #64748b;
+    font-weight: 400;
+}
+
+/* Property Badges */
+.estate-badge {
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.estate-badge-new {
+    background: linear-gradient(135deg, var(--estate-secondary), var(--estate-accent));
+    color: white;
+}
+
+.estate-badge-featured {
+    background: linear-gradient(135deg, var(--estate-gold), #b8860b);
+    color: white;
+}
+
+.estate-badge-type {
+    background: #e2e8f0;
+    color: var(--estate-dark);
+}
+
+/* Feature Tags */
+.estate-feature {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    background: #f1f5f9;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: #475569;
+}
+
+.estate-feature i {
+    font-size: 0.75rem;
+}
+
+/* Search/Filter Form */
+.estate-search-form {
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.estate-search-form .form-control,
+.estate-search-form .form-select {
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    transition: all 0.2s;
+}
+
+.estate-search-form .form-control:focus,
+.estate-search-form .form-select:focus {
+    border-color: var(--estate-secondary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+.estate-search-form .btn-primary {
+    background: var(--estate-secondary);
+    border: none;
+    border-radius: 10px;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.estate-search-form .btn-primary:hover {
+    background: var(--estate-primary);
+    transform: translateY(-2px);
+}
+
+/* Stats Section */
+.estate-stats {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+.estate-stat {
+    text-align: center;
+}
+
+.estate-stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1;
+}
+
+.estate-stat-label {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.5rem;
+}
+
+/* Section Styling */
+.estate-section {
+    padding: 5rem 0;
+}
+
+.estate-section-dark {
+    background: var(--estate-dark);
+    color: white;
+}
+
+.estate-section-light {
+    background: var(--estate-light);
+}
+
+.estate-section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--estate-dark);
+}
+
+.estate-section-subtitle {
+    font-size: 1.125rem;
+    color: #64748b;
+    max-width: 600px;
+}
+
+/* Contact Cards */
+.estate-contact-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.estate-contact-card:hover {
+    border-color: var(--estate-secondary);
+    transform: translateY(-4px);
+}
+
+.estate-contact-card i {
+    font-size: 2.5rem;
+    color: var(--estate-secondary);
+    margin-bottom: 1rem;
+}
+
+/* Buttons */
+.btn-estate-primary {
+    background: var(--estate-secondary);
+    border: none;
+    color: white;
+    padding: 0.875rem 2rem;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-estate-primary:hover {
+    background: var(--estate-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4);
+}
+
+.btn-estate-outline {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 0.875rem 2rem;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-estate-outline:hover {
+    background: white;
+    color: var(--estate-primary);
+}
+
+/* Footer */
+/* Footer Styles */
+.estate-footer {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #cbd5e1;
+    margin-top: 4rem;
+    border-top: 3px solid var(--estate-secondary);
+}
+
+.estate-footer .container {
+    max-width: 1200px;
+}
+
+.estate-footer h5, .estate-footer h6 {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.estate-footer a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.estate-footer a:hover {
+    color: var(--estate-secondary);
+    padding-left: 4px;
+}
+
+.estate-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.estate-footer-links li {
+    margin-bottom: 0.65rem;
+    display: flex;
+    align-items: flex-start;
+}
+
+.estate-footer-links i {
+    margin-top: 2px;
+}
+
+.estate-footer-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.estate-footer-brand i {
+    color: var(--estate-secondary);
+    font-size: 1.75rem;
+}
+
+.estate-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.estate-footer-bottom p,
+.estate-footer-bottom a {
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+.estate-footer-bottom a:hover {
+    color: var(--estate-secondary);
+}
+
+.estate-footer-social {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.estate-footer-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(37, 99, 235, 0.15);
+    color: #ffffff;
+    border: 1px solid rgba(37, 99, 235, 0.3);
+    transition: all 0.3s ease;
+    margin-right: 0;
+}
+
+.estate-footer-social a:hover {
+    background: var(--estate-secondary);
+    border-color: var(--estate-secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+}
+
+/* Detail Page */
+.estate-detail-hero {
+    background: var(--estate-gradient);
+    padding: 3rem 0;
+    color: white;
+}
+
+.estate-detail-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+.estate-detail-card h4 {
+    font-weight: 700;
+    color: var(--estate-dark);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.estate-highlight {
+    padding: 1rem;
+    background: #f8fafc;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.estate-highlight-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--estate-dark);
+}
+
+.estate-highlight-label {
+    font-size: 0.75rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.estate-animate {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .estate-hero {
+        padding: 3rem 0;
+    }
+    
+    .estate-section {
+        padding: 3rem 0;
+    }
+    
+    .estate-section-title {
+        font-size: 1.875rem;
+    }
+    
+    .estate-stats {
+        justify-content: center;
+        gap: 2rem;
+    }
+    
+    .estate-stat-number {
+        font-size: 2rem;
+    }
+}
+
+/* Hide default Odoo footer elements we don't want */
+footer#bottom .o_footer_copyright_name,
+footer#bottom .js_language_selector,
+footer#bottom .o_footer_copyright {
+    display: none !important;
+}

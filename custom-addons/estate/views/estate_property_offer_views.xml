@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- This file can be used for standalone offer views if needed -->
+        <!-- Currently offers are managed inline within property form view -->
+    </data>
+</odoo>

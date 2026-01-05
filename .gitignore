@@ -1,0 +1,42 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+odoo-venv/
+venv/
+env/
+ENV/
+
+# Odoo
+*.pyc
+*.pyo
+.DS_Store
+*.swp
+*.swo
+*~
+*.log
+
+# Configuration files (contains local settings)
+odoo.conf
+
+# Odoo core (provided by Odoo.sh)
+odoo/
+
+# Database
+*.db
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*.backup

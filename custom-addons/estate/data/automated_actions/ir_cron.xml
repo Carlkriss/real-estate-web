@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Automated Action: Archive Old Properties -->
+        <record id="ir_cron_archive_old_properties" model="ir.cron">
+            <field name="name">Estate: Archive Old Properties</field>
+            <field name="model_id" ref="model_estate_property"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_archive_old_properties()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- Automated Action: Send Offer Expiry Reminders -->
+        <record id="ir_cron_offer_expiry_reminder" model="ir.cron">
+            <field name="name">Estate: Send Offer Expiry Reminders</field>
+            <field name="model_id" ref="model_estate_property_offer"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_send_expiry_reminders()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- Server Action: Send Offer Received Notification -->
+        <record id="action_send_offer_notification" model="ir.actions.server">
+            <field name="name">Send Offer Notification</field>
+            <field name="model_id" ref="model_estate_property_offer"/>
+            <field name="binding_model_id" ref="model_estate_property_offer"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+if records:
+    records._send_offer_notification()
+]]></field>
+        </record>
+
+        <!-- Automated Action: Notify on Offer Creation -->
+        <record id="base_automation_offer_notification" model="base.automation">
+            <field name="name">Estate: Notify Salesperson on New Offer</field>
+            <field name="model_id" ref="model_estate_property_offer"/>
+            <field name="trigger">on_create</field>
+            <field name="action_server_ids" eval="[(4, ref('action_send_offer_notification'))]"/>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

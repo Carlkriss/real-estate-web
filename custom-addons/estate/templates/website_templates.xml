@@ -1,0 +1,844 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Website Menu Items -->
+        <record id="estate_menu_properties_website" model="website.menu">
+            <field name="name">Buy</field>
+            <field name="url">/properties</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence">20</field>
+        </record>
+        <record id="estate_menu_rent_website" model="website.menu">
+            <field name="name">Rent</field>
+            <field name="url">/properties?type=rent</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence">25</field>
+        </record>
+        <record id="estate_menu_sell_website" model="website.menu">
+            <field name="name">Sell</field>
+            <field name="url">/real-estate/sell</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence">30</field>
+        </record>
+        <record id="estate_menu_agents_website" model="website.menu">
+            <field name="name">Find an Agent</field>
+            <field name="url">/real-estate/agents</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence">35</field>
+        </record>
+
+        <!-- HOMEPAGE - Modern Real Estate Landing Page with Hero Section -->
+        <template id="homepage" name="Estate Homepage">
+            <t t-call="website.layout">
+                <t t-set="additional_title">Find Your Dream Home</t>
+                <div id="wrap" class="estate_homepage">
+                    <!-- Hero Section with Search -->
+                    <section class="estate-hero" style="background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuD0snBCK4mAA1Wff7GxBxIjXID78RnoXYn2kKPUeUP1-sSoPTPy4uXn0Aa5IwXSI2svMlq6Z1dz_6nCVgMiOqRkiRfOB9tr_YxwRrtuNB50DLWHYMsyxOxhEb4xcTyzjPwFDNV8WqNBHJQwxbVSA-83MzrAXlY2mnJrJJuBdKLzSoitli1n_Tk5JUGOcP7i5PeNp_NIU5zMsmGJVdmCUKAXzus3S4PdawteRvjMj00y5dc9_fE3TVB1JN63C51SqUvqBH5TeywiO4s') center/cover; min-height: 600px; display: flex; align-items: center; justify-content: center; position: relative;">
+                        <div class="container py-5">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-8 text-center text-white mb-4">
+                                    <h1 class="display-3 fw-black mb-4">Find a home that suits your lifestyle</h1>
+                                    <p class="lead fs-4 mb-4" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Search real estate properties for sale and for rent across the country.</p>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="card shadow-lg rounded-3">
+                                        <div class="card-body p-4">
+                                            <!-- Tabs -->
+                                            <ul class="nav nav-pills mb-4 border-bottom pb-3">
+                                                <li class="nav-item">
+                                                    <a class="nav-link active fw-bold" href="#" style="border-bottom: 3px solid #137fec;">Buy</a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link text-muted fw-bold" href="/properties?type=rent">Rent</a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link text-muted fw-bold" href="/real-estate/sell">Sell</a>
+                                                </li>
+                                            </ul>
+                                            <!-- Search Form -->
+                                            <form method="get" action="/properties">
+                                                <div class="row g-3">
+                                                    <div class="col-md-9">
+                                                        <div class="input-group">
+                                                            <span class="input-group-text bg-light"><i class="fa fa-search text-muted"/></span>
+                                                            <input type="text" name="q" class="form-control form-control-lg" placeholder="Address, City, Zip or Neighborhood"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">
+                                                            <i class="fa fa-search me-2"/> Search
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Services Section -->
+                    <section class="py-5 bg-white">
+                        <div class="container py-4">
+                            <div class="text-center mb-5">
+                                <h2 class="display-5 fw-bold mb-3">See how we can help</h2>
+                                <p class="text-muted lead">Everything you need to navigate the real estate journey.</p>
+                            </div>
+                            <div class="row g-4">
+                                <div class="col-md-4">
+                                    <div class="text-center p-4 h-100 rounded hover-lift">
+                                        <div class="mb-4">
+                                            <div class="d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px; background: rgba(19, 127, 236, 0.1); border-radius: 50%;">
+                                                <i class="fa fa-home fa-3x text-primary"/>
+                                            </div>
+                                        </div>
+                                        <h3 class="h4 fw-bold mb-3">Buy a home</h3>
+                                        <p class="text-muted mb-4">Find your place with an immersive photo experience and the most listings, including things you won't find anywhere else.</p>
+                                        <a href="/properties" class="btn btn-outline-primary fw-bold">Browse Homes</a>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="text-center p-4 h-100 rounded hover-lift">
+                                        <div class="mb-4">
+                                            <div class="d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px; background: rgba(19, 127, 236, 0.1); border-radius: 50%;">
+                                                <i class="fa fa-tags fa-3x text-primary"/>
+                                            </div>
+                                        </div>
+                                        <h3 class="h4 fw-bold mb-3">Sell a home</h3>
+                                        <p class="text-muted mb-4">No matter what path you take to sell your home, we can help you navigate a successful sale.</p>
+                                        <a href="/real-estate/sell" class="btn btn-outline-primary fw-bold">See Options</a>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="text-center p-4 h-100 rounded hover-lift">
+                                        <div class="mb-4">
+                                            <div class="d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px; background: rgba(19, 127, 236, 0.1); border-radius: 50%;">
+                                                <i class="fa fa-building-o fa-3x text-primary"/>
+                                            </div>
+                                        </div>
+                                        <h3 class="h4 fw-bold mb-3">Rent a home</h3>
+                                        <p class="text-muted mb-4">We're creating a seamless online experience – from shopping on the largest rental network, to applying, to paying rent.</p>
+                                        <a href="/properties?type=rent" class="btn btn-outline-primary fw-bold">Find Rentals</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Featured Properties Carousel -->
+                    <section class="py-5" style="background-color: #f6f7f8;">
+                        <div class="container-fluid px-4">
+                            <div class="row align-items-center mb-4 px-3">
+                                <div class="col-md-8">
+                                    <h2 class="h2 fw-bold">New Listings</h2>
+                                    <p class="text-muted">Check out the latest properties available for sale.</p>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <a href="/properties" class="text-primary fw-bold text-decoration-none">View all <i class="fa fa-arrow-right ms-1"/></a>
+                                </div>
+                            </div>
+                            <div class="row g-4 px-3">
+                                <t t-foreach="featured_properties[:4]" t-as="property">
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="card h-100 border-0 shadow-sm hover-lift">
+                                            <div class="position-relative" style="height: 220px; overflow: hidden;">
+                                                <t t-if="property.image_1920">
+                                                    <img t-att-src="'data:image/png;base64,' + property.image_1920.decode('utf-8')" class="card-img-top h-100" style="object-fit: cover;" alt="Property"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <div class="h-100 bg-secondary d-flex align-items-center justify-content-center">
+                                                        <i class="fa fa-home fa-4x text-white opacity-50"/>
+                                                    </div>
+                                                </t>
+                                                <span class="badge bg-success position-absolute top-0 start-0 m-3">New</span>
+                                                <button class="btn btn-light btn-sm position-absolute top-0 end-0 m-3 rounded-circle" style="width: 36px; height: 36px;">
+                                                    <i class="fa fa-heart-o"/>
+                                                </button>
+                                            </div>
+                                            <div class="card-body">
+                                                <h4 class="h5 fw-bold mb-2">$<t t-esc="'{:,.0f}'.format(property.expected_price)"/></h4>
+                                                <p class="text-muted small mb-3 text-truncate"><i class="fa fa-map-marker me-1"/><t t-esc="property.name"/></p>
+                                                <div class="d-flex gap-3 small border-top pt-3">
+                                                    <span><i class="fa fa-bed text-muted me-1"/><strong><t t-esc="property.bedrooms"/></strong> bds</span>
+                                                    <span><i class="fa fa-bath text-muted me-1"/><strong>2</strong> ba</span>
+                                                    <span><i class="fa fa-arrows-alt text-muted me-1"/><strong><t t-esc="property.living_area"/></strong> sqft</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Popular Areas -->
+                    <section class="py-5 bg-white">
+                        <div class="container py-4">
+                            <h2 class="display-6 fw-bold mb-5">Popular Areas</h2>
+                            <div class="row g-4">
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="position-relative overflow-hidden rounded-3" style="height: 260px; cursor: pointer;">
+                                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBid06QY_twBi6EDxTiB4DLmUQRU3zTrHAatPbyqDd0Ep3xmJtwm2h1vqZ4T_Dl0tJjeh7_5FBncvxzv9BZrsXUTBAODqvr4z7To6R97-SEs59XE6x3on4Kvgdwzde_hHxQTUz1rnnS-rkxLh-HdAnxgvyAPgsAn3rm_9gqNJiFxa--WnMcldCALykB14n-tp7qeAXNmGWc8BBwGqfF0R9lwnzH73rT4JuLawRA_LyxUATf6nryWjcRn6mxv2FljypP9fAxbG9jE6M" class="w-100 h-100" style="object-fit: cover;" alt="Los Angeles"/>
+                                        <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6));"/>
+                                        <div class="position-absolute bottom-0 start-0 p-4 text-white">
+                                            <h3 class="h4 fw-bold mb-1">Los Angeles</h3>
+                                            <p class="small mb-0 opacity-90">1,240 Properties</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="position-relative overflow-hidden rounded-3" style="height: 260px; cursor: pointer;">
+                                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-rz_a1s0mmbUwtLKhnU6CK55zJLKC0xgGSCGraZ03HLYviFyJRMDA4R24KDt5vSp6vpLKq36TEuiwjLHIRS_Dg5Qp7xkjqBofGXPD_8aLnwZHF5H_CxWXpUmPYahfV3d-6NPi5OvVrRtFmT-iw5E109SCh0OnQd7N5xpwyHVesAqM7VuPAGZYciq6BfJt8U_8WLWDCz30aPO02agYMQHd1SwBlnwB9Or3d9ur4YHq1jMjbuNYxa7VWdwid9qdCTQNVbesAfKBIEY" class="w-100 h-100" style="object-fit: cover;" alt="New York"/>
+                                        <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6));"/>
+                                        <div class="position-absolute bottom-0 start-0 p-4 text-white">
+                                            <h3 class="h4 fw-bold mb-1">New York</h3>
+                                            <p class="small mb-0 opacity-90">890 Properties</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="position-relative overflow-hidden rounded-3" style="height: 260px; cursor: pointer;">
+                                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuC29y7k7EXJ1XST05VBjuBM8j1vOR25YhXuaFEqFzzRhOHyy6KHkMpN1AoVNjICXl-TdJNi3qowOErD2ht2Wt2xtzns3wM0laOGEVPvZJ8zdnCsacsYMpQA7ncV-sQl6nYMmjXU9n4GsTVFDMow1DmLDKB17bapWFen-Se98XjEyis24rwBS6wogeGoUontmVE1p1lCORLiUw2dauzYnLhsBWbHX0mPWdQGi8Nx0pwfhaxlXMq5-5z_lyASPiXtismWEe95-wvIs5o" class="w-100 h-100" style="object-fit: cover;" alt="Miami"/>
+                                        <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6));"/>
+                                        <div class="position-absolute bottom-0 start-0 p-4 text-white">
+                                            <h3 class="h4 fw-bold mb-1">Miami</h3>
+                                            <p class="small mb-0 opacity-90">650 Properties</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="position-relative overflow-hidden rounded-3" style="height: 260px; cursor: pointer;">
+                                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBADDy-Gt6decSPkE_GGDxlSvmFv18_u-4VT0LA_aRxK8l_0V7yJ4qKLL9vOiR1jfBnoG-dTumlfKKd3jnLR_f92QNXdFV2mbxjWDN5an6UiNK_tSI0onkTE8L2jg6Kk45zlbVRgBx_t97XxF9b9_b_ohwjTFVI42skTkJq7xwHbF_zQVCR9K75mljboS78WATHmXZmAmxqn9yFlXnVGdbACL7jWYp4i-s9kZuP8R_1Pjudduu7rr6YnZETkZ_r0lchiXzWIK692wA" class="w-100 h-100" style="object-fit: cover;" alt="Chicago"/>
+                                        <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6));"/>
+                                        <div class="position-absolute bottom-0 start-0 p-4 text-white">
+                                            <h3 class="h4 fw-bold mb-1">Chicago</h3>
+                                            <p class="small mb-0 opacity-90">530 Properties</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Testimonials -->
+                    <section class="py-5" style="background-color: #f6f7f8;">
+                        <div class="container py-4">
+                            <h2 class="display-6 fw-bold text-center mb-5">What our clients say</h2>
+                            <div class="row g-4">
+                                <div class="col-md-4">
+                                    <div class="card h-100 border-0 shadow-sm p-4">
+                                        <div class="mb-3">
+                                            <i class="fa fa-star text-warning"/>
+                                            <i class="fa fa-star text-warning"/>
+                                            <i class="fa fa-star text-warning"/>
+                                            <i class="fa fa-star text-warning"/>
+                                            <i class="fa fa-star text-warning"/>
+                                        </div>
+                                        <p class="mb-4">"Found my dream home in less than 2 weeks! The filters were super accurate and the agents were responsive."</p>
+                                        <div class="d-flex align-items-center mt-auto">
+                                            <div class="rounded-circle bg-secondary me-3" style="width: 40px; height: 40px;"/>
+                                            <div>
+                                                <p class="fw-bold mb-0 small">Sarah Jenkins</p>
+                                                <p class="text-muted mb-0" style="font-size: 0.75rem;">Bought a Home in LA</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card h-100 border-0 shadow-sm p-4">
+                                        <div class="mb-3">
+                                            <i class="fa fa-star text-warning"/>
+                                            <i class="fa fa-star text-warning"/>
+                                            <i class="fa fa-star text-warning"/>
+                                            <i class="fa fa-star text-warning"/>
+                                            <i class="fa fa-star-half-o text-warning"/>
+                                        </div>
+                                        <p class="mb-4">"The selling process was transparent and stress-free. I got a great price for my property. Highly recommended!"</p>
+                                        <div class="d-flex align-items-center mt-auto">
+                                            <div class="rounded-circle bg-secondary me-3" style="width: 40px; height: 40px;"/>
+                                            <div>
+                                                <p class="fw-bold mb-0 small">Michael Chen</p>
+                                                <p class="text-muted mb-0" style="font-size: 0.75rem;">Sold a Home in NYC</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card h-100 border-0 shadow-sm p-4">
+                                        <div class="mb-3">
+                                            <i class="fa fa-star text-warning"/>
+                                            <i class="fa fa-star text-warning"/>
+                                            <i class="fa fa-star text-warning"/>
+                                            <i class="fa fa-star text-warning"/>
+                                            <i class="fa fa-star text-warning"/>
+                                        </div>
+                                        <p class="mb-4">"Excellent rental listings. The map view helped me understand the neighborhoods before I even visited."</p>
+                                        <div class="d-flex align-items-center mt-auto">
+                                            <div class="rounded-circle bg-secondary me-3" style="width: 40px; height: 40px;"/>
+                                            <div>
+                                                <p class="fw-bold mb-0 small">Emily Rossi</p>
+                                                <p class="text-muted mb-0" style="font-size: 0.75rem;">Rented an Apartment</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CTA Section -->
+                    <section class="py-5 text-white text-center" style="background-color: #137fec;">
+                        <div class="container py-4">
+                            <h2 class="display-5 fw-bold mb-3">Ready to make a move?</h2>
+                            <p class="lead mb-4" style="opacity: 0.9;">Get connected with a local agent who can guide you through every step of the process.</p>
+                            <a href="/real-estate/contact" class="btn btn-light btn-lg fw-bold text-primary px-5">Find an Agent</a>
+                        </div>
+                    </section>
+
+                </div>
+            </t>
+        </template>
+
+        <!-- PROPERTIES LIST PAGE - With Filters and Grid -->
+        <template id="properties_list" name="Properties List">
+            <t t-call="website.layout">
+                <t t-set="additional_title">Browse Properties</t>
+                <div id="wrap" class="estate_properties_list">
+                    <!-- Breadcrumbs -->
+                    <div class="container-fluid py-3 bg-light">
+                        <div class="container">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb mb-0">
+                                    <li class="breadcrumb-item"><a href="/real-estate">Home</a></li>
+                                    <li class="breadcrumb-item active">Properties</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+
+                    <!-- Main Content -->
+                    <div class="container-fluid py-4">
+                        <div class="row g-4">
+                            <!-- Sidebar Filters -->
+                            <div class="col-lg-3">
+                                <div class="card shadow-sm sticky-top" style="top: 80px;">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center mb-4">
+                                            <h5 class="fw-bold mb-0">Filters</h5>
+                                            <a href="/properties" class="text-primary small fw-semibold">Reset</a>
+                                        </div>
+                                        <form method="get" action="/properties">
+                                            <!-- Location -->
+                                            <div class="mb-4">
+                                                <label class="form-label fw-semibold small">Location</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text bg-light"><i class="fa fa-search text-muted"/></span>
+                                                    <input type="text" name="q" class="form-control" placeholder="City, Zip, Address" t-att-value="filters.get('q', '')"/>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Price Range -->
+                                            <div class="mb-4">
+                                                <label class="form-label fw-semibold small">Price Range</label>
+                                                <div class="row g-2">
+                                                    <div class="col-6">
+                                                        <input type="number" name="price_min" class="form-control" placeholder="Min" t-att-value="filters.get('price_min', '')"/>
+                                                    </div>
+                                                    <div class="col-6">
+                                                        <input type="number" name="price_max" class="form-control" placeholder="Max" t-att-value="filters.get('price_max', '')"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Bedrooms -->
+                                            <div class="mb-4">
+                                                <label class="form-label fw-semibold small">Bedrooms</label>
+                                                <div class="btn-group w-100" role="group">
+                                                    <input type="radio" class="btn-check" name="beds" id="beds_any" value="" checked="checked"/>
+                                                    <label class="btn btn-outline-secondary" for="beds_any">Any</label>
+                                                    <input type="radio" class="btn-check" name="beds" id="beds_1" value="1"/>
+                                                    <label class="btn btn-outline-secondary" for="beds_1">1</label>
+                                                    <input type="radio" class="btn-check" name="beds" id="beds_2" value="2"/>
+                                                    <label class="btn btn-outline-secondary" for="beds_2">2</label>
+                                                    <input type="radio" class="btn-check" name="beds" id="beds_3" value="3"/>
+                                                    <label class="btn btn-outline-secondary" for="beds_3">3+</label>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Property Type -->
+                                            <div class="mb-4">
+                                                <label class="form-label fw-semibold small">Property Type</label>
+                                                <t t-foreach="property_types" t-as="ptype">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" name="type" t-att-value="ptype.id" t-att-id="'type_' + str(ptype.id)"/>
+                                                        <label class="form-check-label" t-att-for="'type_' + str(ptype.id)">
+                                                            <t t-esc="ptype.name"/>
+                                                        </label>
+                                                    </div>
+                                                </t>
+                                            </div>
+                                            
+                                            <button type="submit" class="btn btn-primary w-100 fw-bold">Apply Filters</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Results Grid -->
+                            <div class="col-lg-9">
+                                <!-- Results Header -->
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+                                    <div>
+                                        <h1 class="h3 fw-bold mb-1">Properties for Sale</h1>
+                                        <p class="text-muted mb-0"><t t-esc="len(properties)"/> homes for sale</p>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <select class="form-select" style="width: auto;">
+                                            <option>Newest</option>
+                                            <option>Price: Low to High</option>
+                                            <option>Price: High to Low</option>
+                                        </select>
+                                        <div class="btn-group">
+                                            <button class="btn btn-outline-secondary active"><i class="fa fa-th"/></button>
+                                            <button class="btn btn-outline-secondary"><i class="fa fa-list"/></button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Property Grid -->
+                                <div class="row g-4">
+                                    <t t-foreach="properties" t-as="property">
+                                        <div class="col-md-6 col-xl-4">
+                                            <div class="card h-100 border-0 shadow-sm hover-lift">
+                                                <div class="position-relative" style="height: 220px; overflow: hidden;">
+                                                    <t t-if="property.image_1920">
+                                                        <img t-att-src="'data:image/png;base64,' + property.image_1920.decode('utf-8')" class="card-img-top h-100" style="object-fit: cover;" alt="Property"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <div class="h-100 bg-secondary d-flex align-items-center justify-content-center">
+                                                            <i class="fa fa-home fa-4x text-white opacity-50"/>
+                                                        </div>
+                                                    </t>
+                                                    <button class="btn btn-light btn-sm position-absolute top-0 end-0 m-3 rounded-circle" style="width: 36px; height: 36px;">
+                                                        <i class="fa fa-heart-o"/>
+                                                    </button>
+                                                    <t t-if="property.state == 'new'">
+                                                        <span class="badge bg-primary position-absolute top-0 start-0 m-3">NEW</span>
+                                                    </t>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                                        <h4 class="h5 fw-bold mb-0">$<t t-esc="'{:,.0f}'.format(property.expected_price)"/></h4>
+                                                    </div>
+                                                    <p class="fw-medium mb-1 text-truncate"><t t-esc="property.name"/></p>
+                                                    <p class="text-muted small mb-3 text-truncate"><i class="fa fa-map-marker me-1"/><t t-esc="property.postcode or 'Location'"/></p>
+                                                    <div class="d-flex gap-3 small border-top pt-3">
+                                                        <div>
+                                                            <i class="fa fa-bed text-muted me-1"/>
+                                                            <strong><t t-esc="property.bedrooms"/></strong>
+                                                            <span class="text-muted">Bds</span>
+                                                        </div>
+                                                        <div class="border-start ps-3">
+                                                            <i class="fa fa-bath text-muted me-1"/>
+                                                            <strong>2</strong>
+                                                            <span class="text-muted">Ba</span>
+                                                        </div>
+                                                        <div class="border-start ps-3">
+                                                            <i class="fa fa-arrows-alt text-muted me-1"/>
+                                                            <strong><t t-esc="property.living_area"/></strong>
+                                                            <span class="text-muted">Sqft</span>
+                                                        </div>
+                                                    </div>
+                                                    <a t-attf-href="/property/#{property.id}" class="stretched-link"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                    <t t-if="not properties">
+                                        <div class="col-12 text-center py-5">
+                                            <i class="fa fa-home fa-5x text-muted mb-3"/>
+                                            <h4 class="text-muted">No properties found</h4>
+                                            <p class="text-muted">Try adjusting your filters or <a href="/properties">view all properties</a></p>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+
+        <!-- PROPERTY DETAIL PAGE - Full Details with Gallery -->
+        <template id="property_detail" name="Property Detail">
+            <t t-call="website.layout">
+                <t t-set="additional_title" t-value="property.name"/>
+                <div id="wrap" class="estate_property_detail">
+                    <!-- Breadcrumbs -->
+                    <div class="container-fluid py-3 bg-light">
+                        <div class="container">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb mb-0">
+                                    <li class="breadcrumb-item"><a href="/real-estate">Home</a></li>
+                                    <li class="breadcrumb-item"><a href="/properties">Buy</a></li>
+                                    <li class="breadcrumb-item active"><t t-esc="property.name"/></li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+
+                    <!-- Hero Gallery -->
+                    <section class="container py-4">
+                        <div class="row g-2" style="height: 500px;">
+                            <div class="col-md-6">
+                                <div class="position-relative h-100 rounded overflow-hidden">
+                                    <t t-if="property.image_1920">
+                                        <img t-att-src="'data:image/png;base64,' + property.image_1920.decode('utf-8')" class="w-100 h-100" style="object-fit: cover;" alt="Main Property"/>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="h-100 bg-secondary d-flex align-items-center justify-content-center">
+                                            <i class="fa fa-home fa-5x text-white opacity-50"/>
+                                        </div>
+                                    </t>
+                                    <span class="badge bg-success position-absolute top-0 start-0 m-3">For Sale</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row g-2 h-100">
+                                    <div class="col-6"><div class="h-100 bg-secondary rounded"/></div>
+                                    <div class="col-6"><div class="h-100 bg-secondary rounded"/></div>
+                                    <div class="col-6"><div class="h-100 bg-secondary rounded"/></div>
+                                    <div class="col-6">
+                                        <div class="position-relative h-100 bg-secondary rounded d-flex align-items-center justify-content-center">
+                                            <button class="btn btn-light fw-bold">
+                                                <i class="fa fa-th me-2"/> View all photos
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3 d-flex flex-wrap gap-2">
+                            <button class="btn btn-outline-secondary"><i class="fa fa-street-view me-2"/>Virtual Tour</button>
+                            <button class="btn btn-outline-secondary"><i class="fa fa-map-marker me-2"/>View on Map</button>
+                            <button class="btn btn-outline-secondary ms-auto"><i class="fa fa-heart-o me-2"/>Save</button>
+                            <button class="btn btn-outline-secondary"><i class="fa fa-share-alt me-2"/>Share</button>
+                        </div>
+                    </section>
+
+                    <!-- Property Details -->
+                    <section class="container py-4">
+                        <div class="row g-4">
+                            <!-- LEFT: Details -->
+                            <div class="col-lg-8">
+                                <div class="border-bottom pb-4 mb-4">
+                                    <p class="text-muted small mb-2"><i class="fa fa-map-marker me-1"/><t t-esc="property.postcode or 'Location'"/></p>
+                                    <h1 class="display-6 fw-bold mb-3"><t t-esc="property.name"/></h1>
+                                    
+                                    <!-- Stats -->
+                                    <div class="d-flex flex-wrap gap-4 mb-4">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="fa fa-bed fa-2x text-muted"/>
+                                            <div>
+                                                <p class="h5 fw-bold mb-0"><t t-esc="property.bedrooms"/></p>
+                                                <p class="small text-uppercase text-muted fw-bold mb-0">Beds</p>
+                                            </div>
+                                        </div>
+                                        <div class="border-start ps-4"/>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="fa fa-bath fa-2x text-muted"/>
+                                            <div>
+                                                <p class="h5 fw-bold mb-0">2</p>
+                                                <p class="small text-uppercase text-muted fw-bold mb-0">Baths</p>
+                                            </div>
+                                        </div>
+                                        <div class="border-start ps-4"/>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="fa fa-arrows-alt fa-2x text-muted"/>
+                                            <div>
+                                                <p class="h5 fw-bold mb-0"><t t-esc="property.living_area"/></p>
+                                                <p class="small text-uppercase text-muted fw-bold mb-0">Sq Ft</p>
+                                            </div>
+                                        </div>
+                                        <div class="border-start ps-4"/>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="fa fa-car fa-2x text-muted"/>
+                                            <div>
+                                                <p class="h5 fw-bold mb-0">2</p>
+                                                <p class="small text-uppercase text-muted fw-bold mb-0">Garage</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Description -->
+                                <div class="mb-4">
+                                    <h2 class="h4 fw-bold mb-3">About this home</h2>
+                                    <p class="text-muted" style="line-height: 1.8;">
+                                        <t t-esc="property.description or 'Experience modern living at its finest. This stunning property features contemporary design, spacious rooms, and premium finishes throughout. Located in a prime area with easy access to amenities, schools, and transportation.'"/>
+                                    </p>
+                                </div>
+
+                                <!-- Amenities -->
+                                <div class="mb-4">
+                                    <h2 class="h4 fw-bold mb-3">Amenities</h2>
+                                    <div class="row g-3">
+                                        <div class="col-md-4"><i class="fa fa-check-circle text-primary me-2"/>Central Air</div>
+                                        <div class="col-md-4"><i class="fa fa-check-circle text-primary me-2"/>Swimming Pool</div>
+                                        <div class="col-md-4"><i class="fa fa-check-circle text-primary me-2"/>Washer/Dryer</div>
+                                        <div class="col-md-4"><i class="fa fa-check-circle text-primary me-2"/>Gym Access</div>
+                                        <div class="col-md-4"><i class="fa fa-check-circle text-primary me-2"/>Private Balcony</div>
+                                        <div class="col-md-4"><i class="fa fa-check-circle text-primary me-2"/>Pet Friendly</div>
+                                        <div class="col-md-4"><i class="fa fa-check-circle text-primary me-2"/>Parking</div>
+                                        <div class="col-md-4"><i class="fa fa-check-circle text-primary me-2"/>24/7 Security</div>
+                                        <div class="col-md-4"><i class="fa fa-check-circle text-primary me-2"/>Elevator</div>
+                                    </div>
+                                </div>
+
+                                <!-- Location Map Placeholder -->
+                                <div class="mb-4">
+                                    <h2 class="h4 fw-bold mb-3">Location</h2>
+                                    <div class="bg-light rounded p-5 text-center">
+                                        <i class="fa fa-map-marker fa-4x text-primary mb-3"/>
+                                        <p class="text-muted">Interactive map view coming soon</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- RIGHT: Contact Sidebar -->
+                            <div class="col-lg-4">
+                                <div class="card border-0 shadow-sm sticky-top" style="top: 80px;">
+                                    <div class="card-body p-4">
+                                        <p class="text-muted small mb-1">List Price</p>
+                                        <h2 class="display-5 fw-bold text-primary mb-2">$<t t-esc="'{:,.0f}'.format(property.expected_price)"/></h2>
+                                        <p class="text-muted small mb-4">Est. Mortgage: $<t t-esc="'{:,.0f}'.format(property.expected_price * 0.005)"/>/mo</p>
+                                        <hr/>
+                                        
+                                        <!-- Agent Profile -->
+                                        <div class="d-flex align-items-center gap-3 mb-4 mt-4">
+                                            <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold" style="width: 56px; height: 56px; flex-shrink: 0;">
+                                                <t t-esc="property.salesperson_id.name[:2].upper() if property.salesperson_id else 'SA'"/>
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-bold mb-0"><t t-esc="property.salesperson_id.name if property.salesperson_id else 'Sales Agent'"/></h6>
+                                                <p class="text-muted small mb-0">Senior Real Estate Agent</p>
+                                                <div class="small">
+                                                    <i class="fa fa-star text-warning"/>
+                                                    <i class="fa fa-star text-warning"/>
+                                                    <i class="fa fa-star text-warning"/>
+                                                    <i class="fa fa-star text-warning"/>
+                                                    <i class="fa fa-star text-warning"/>
+                                                    <span class="ms-1 text-muted">(124 reviews)</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Contact Form -->
+                                        <form action="/real-estate/contact" method="get">
+                                            <div class="mb-3">
+                                                <input type="text" class="form-control" placeholder="Full Name" required="required"/>
+                                            </div>
+                                            <div class="mb-3">
+                                                <input type="email" class="form-control" placeholder="Email Address" required="required"/>
+                                            </div>
+                                            <div class="mb-3">
+                                                <input type="tel" class="form-control" placeholder="Phone Number"/>
+                                            </div>
+                                            <div class="mb-3">
+                                                <textarea class="form-control" rows="3" t-att-placeholder="'I am interested in ' + property.name"/>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary w-100 fw-bold mb-2">Schedule a Tour</button>
+                                            <button type="button" class="btn btn-outline-primary w-100 fw-bold">Request Info</button>
+                                        </form>
+                                        <p class="text-muted text-center mt-3" style="font-size: 0.7rem;">
+                                            By pressing Schedule a Tour, you agree that our team may contact you via phone/text about your inquiry.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+        <!-- CONTACT PAGE -->
+        <template id="contact" name="Estate Contact">
+            <t t-call="website.layout">
+                <t t-set="additional_title">Contact Us</t>
+                <div id="wrap" class="estate_contact">
+                    <section class="py-5" style="background: linear-gradient(135deg, #137fec 0%, #0d5bb5 100%);">
+                        <div class="container py-4">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6 text-white mb-4 mb-lg-0">
+                                    <h1 class="display-4 fw-bold mb-3">Get in Touch</h1>
+                                    <p class="lead" style="opacity: 0.9;">We're here to help you find your perfect home or sell your property at the best price.</p>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="card h-100 border-0 shadow-sm">
+                                                <div class="card-body text-center p-4">
+                                                    <i class="fa fa-phone fa-2x text-primary mb-3"/>
+                                                    <h6 class="fw-bold mb-2">Call Us</h6>
+                                                    <p class="text-muted mb-0 small"><t t-esc="contact_phone"/></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card h-100 border-0 shadow-sm">
+                                                <div class="card-body text-center p-4">
+                                                    <i class="fa fa-envelope fa-2x text-primary mb-3"/>
+                                                    <h6 class="fw-bold mb-2">Email</h6>
+                                                    <p class="text-muted mb-0 small"><t t-esc="contact_email"/></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="card border-0 shadow-sm">
+                                                <div class="card-body text-center p-4">
+                                                    <i class="fa fa-map-marker fa-2x text-primary mb-3"/>
+                                                    <h6 class="fw-bold mb-2">Visit Us</h6>
+                                                    <p class="text-muted mb-0 small"><t t-esc="office_address"/></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="py-5">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-8">
+                                    <div class="card border-0 shadow">
+                                        <div class="card-body p-5">
+                                            <h3 class="fw-bold mb-4">Send us a message</h3>
+                                            <form>
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">First Name</label>
+                                                        <input type="text" class="form-control" required="required"/>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">Last Name</label>
+                                                        <input type="text" class="form-control" required="required"/>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">Email</label>
+                                                        <input type="email" class="form-control" required="required"/>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">Phone</label>
+                                                        <input type="tel" class="form-control"/>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label class="form-label">Message</label>
+                                                        <textarea class="form-control" rows="5" required="required"></textarea>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <button type="submit" class="btn btn-primary btn-lg fw-bold px-5">Send Message</button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+        <!-- SELL WITH US PAGE -->
+        <template id="sell_with_us" name="Sell With Us">
+            <t t-call="website.layout">
+                <t t-set="additional_title">Sell Your Property</t>
+                <div id="wrap" class="estate_sell">
+                    <section class="py-5 text-center" style="background: linear-gradient(135deg, #137fec 0%, #0d5bb5 100%);">
+                        <div class="container py-5">
+                            <h1 class="display-4 fw-bold text-white mb-3">Sell With Confidence</h1>
+                            <p class="lead text-white mb-5" style="opacity: 0.9; max-width: 600px; margin: 0 auto;">Expert pricing, professional marketing, and skilled negotiation to get you the best deal.</p>
+                            
+                            <div class="row g-4 mt-4">
+                                <div class="col-md-4">
+                                    <div class="card h-100 border-0 shadow">
+                                        <div class="card-body p-4 text-center">
+                                            <div class="mb-3">
+                                                <div class="d-inline-flex align-items-center justify-content-center" style="width: 70px; height: 70px; background: rgba(19, 127, 236, 0.1); border-radius: 50%;">
+                                                    <i class="fa fa-camera fa-2x text-primary"/>
+                                                </div>
+                                            </div>
+                                            <h5 class="fw-bold mb-2">Market-Ready Fast</h5>
+                                            <p class="text-muted mb-0">Professional photography and staging to showcase your home.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card h-100 border-0 shadow">
+                                        <div class="card-body p-4 text-center">
+                                            <div class="mb-3">
+                                                <div class="d-inline-flex align-items-center justify-content-center" style="width: 70px; height: 70px; background: rgba(19, 127, 236, 0.1); border-radius: 50%;">
+                                                    <i class="fa fa-line-chart fa-2x text-primary"/>
+                                                </div>
+                                            </div>
+                                            <h5 class="fw-bold mb-2">Data-Driven Pricing</h5>
+                                            <p class="text-muted mb-0">Comprehensive market analysis for optimal pricing strategy.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card h-100 border-0 shadow">
+                                        <div class="card-body p-4 text-center">
+                                            <div class="mb-3">
+                                                <div class="d-inline-flex align-items-center justify-content-center" style="width: 70px; height: 70px; background: rgba(19, 127, 236, 0.1); border-radius: 50%;">
+                                                    <i class="fa fa-handshake-o fa-2x text-primary"/>
+                                                </div>
+                                            </div>
+                                            <h5 class="fw-bold mb-2">Expert Negotiation</h5>
+                                            <p class="text-muted mb-0">Skilled negotiators working to get you the best deal possible.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-5">
+                                <a href="/real-estate/contact" class="btn btn-light btn-lg fw-bold px-5 py-3">Schedule Consultation</a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+        <!-- AGENTS PAGE (Placeholder) -->
+        <template id="agents_list" name="Find an Agent">
+            <t t-call="website.layout">
+                <t t-set="additional_title">Find an Agent</t>
+                <div id="wrap" class="estate_agents">
+                    <section class="py-5" style="background: linear-gradient(135deg, #137fec 0%, #0d5bb5 100%);">
+                        <div class="container py-4 text-center text-white">
+                            <h1 class="display-4 fw-bold mb-3">Meet Our Expert Agents</h1>
+                            <p class="lead" style="opacity: 0.9;">Experienced professionals ready to help you buy or sell your home.</p>
+                        </div>
+                    </section>
+                    
+                    <section class="py-5">
+                        <div class="container">
+                            <div class="text-center py-5">
+                                <i class="fa fa-users fa-5x text-muted mb-4"/>
+                                <h3 class="text-muted">Agent profiles coming soon</h3>
+                                <p class="text-muted">In the meantime, feel free to <a href="/real-estate/contact">contact us</a> for assistance.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+    </data>
+</odoo>
